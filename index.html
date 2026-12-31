@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FoldCard — Offline Folded Greeting Card Maker</title>
+<meta name="description" content="Make one folded greeting card on screen and print it double-sided, fully offline. No photos, no account, no subscription. USD 6.99 one-time.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./assets/icon-192.png">
+<link rel="stylesheet" href="./styles.css">
+<style id="pageRule">@page { size: Letter landscape; margin: 10mm; }</style>
+</head>
+<body>
+<header class="top">
+  <h1>FoldCard — Offline Folded Greeting Card Maker</h1>
+  <p class="price">USD 6.99 one-time purchase. No subscription, no account, no renewal.</p>
+  <p>Type the front, inside message and back sign-off, choose a simple theme, and print the two sides double-sided. Everything you type stays on this device and is never uploaded.</p>
+  <ul class="exclusions">
+    <li>No photos and no verse library — the words are yours</li>
+    <li>No CSV batch copies and no envelope printing</li>
+    <li>No certificates, banners, calendars or invitations</li>
+    <li>No cloud, sync or account — nothing is stored after you close the page</li>
+    <li>No stickers, curved text or freeform drag editor</li>
+  </ul>
+</header>
+
+<main>
+  <section class="panel" id="controls">
+    <div class="row two">
+      <label>Front heading
+        <input id="frontHeading" type="text" placeholder="Happy Birthday!">
+      </label>
+      <label>Back sign-off (small text on the back cover)
+        <input id="backSignoff" type="text" placeholder="Made with FoldCard by Moza">
+      </label>
+    </div>
+    <label>Front subheading<textarea id="frontSub" rows="2" placeholder="Wishing you a wonderful day"></textarea></label>
+    <div class="row two">
+      <label>Inside message — main text (right-hand inside page)<textarea id="insideRight" rows="6" placeholder="Dear Sam,"></textarea></label>
+      <label>Inside message — closing lines (left-hand inside page)<textarea id="insideLeft" rows="6" placeholder="With love and best wishes,"></textarea></label>
+    </div>
+    <div class="row">
+      <label>Theme
+        <select id="theme">
+          <option value="classic" selected>Classic Cream</option>
+          <option value="ocean">Ocean Blue</option>
+          <option value="meadow">Meadow Green</option>
+          <option value="sunset">Sunset Peach</option>
+        </select>
+      </label>
+      <label>Text size
+        <select id="textSize">
+          <option value="small">Small</option>
+          <option value="medium" selected>Medium</option>
+          <option value="large">Large</option>
+        </select>
+      </label>
+      <label>Paper (landscape)
+        <select id="paper"><option value="Letter" selected>US Letter</option><option value="A4">A4</option></select>
+      </label>
+    </div>
+    <p class="hint">Character limits keep text inside the panels without clipping: front heading 60, front subheading 140, main inside message 650, closing lines 300, back sign-off 80.</p>
+    <div class="row buttons">
+      <button id="sampleBtn" type="button">Load sample birthday card</button>
+      <button id="printBtn" type="button">Print / save as PDF</button>
+    </div>
+    <p id="status" role="status"></p>
+    <div class="steps">
+      <h2>How to print and fold</h2>
+      <ol>
+        <li>Choose <strong>Print / save as PDF</strong>. In the print dialog: landscape, <strong>Actual size / 100%</strong>, and <strong>Double-sided, flip on long edge</strong>. Both sides below are the two print pages.</li>
+        <li>Side 2 looks swapped in the preview (Inside right | Inside left). That is correct: it is printed on the reverse of the same sheet and flipped on the long edge, so it lands in the right places.</li>
+        <li>Fold the sheet in half along the centre line, Front cover outside and Back cover outside. Open it and the inside message spread is inside.</li>
+        <li>Printing single-sided on a real printer? Print Side 1, turn the sheet over sideways (flip on the long edge, keeping the top at the top), then print Side 2.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="preview" aria-live="polite"></section>
+</main>
+
+<footer>
+  <p>Privacy details: <a href="./PRIVACY.md">PRIVACY.md</a>. Planned Microsoft Store price: USD 6.99 one-time.</p>
+</footer>
+<script src="./app.js"></script>
+</body>
+</html>

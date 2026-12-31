@@ -1,0 +1,63 @@
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#f3efe8;color:#223}
+header.top,main,footer{max-width:1120px;margin:0 auto;padding:18px 20px}
+h1{font-size:1.7rem;margin:.2em 0}
+.price{font-weight:700;color:#7a3b12}
+.exclusions{margin:10px 0 0;padding-left:20px;color:#444}
+.panel{background:#fff;border:1px solid #ddd6c8;border-radius:12px;padding:16px 18px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.row{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0}
+.row.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.row.two{grid-template-columns:1fr}}
+label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:.92rem}
+input,textarea,select{font:inherit;font-weight:400;padding:9px 10px;border:1px solid #b9b2a4;border-radius:8px;background:#fff;width:100%}
+textarea{width:100%;resize:vertical}
+.row label{min-width:180px;flex:1}
+.row.two label{min-width:0}
+.hint,.steps{color:#444;font-size:.92rem}
+.steps{background:#faf6ec;border:1px solid #e5dcc4;border-radius:10px;padding:10px 16px;margin-top:14px}
+.steps h2{font-size:1.05rem;margin:.3em 0}
+button{font:inherit;font-weight:700;padding:10px 16px;border-radius:9px;border:1px solid #7a3b12;background:#9a4a1c;color:#fff;cursor:pointer}
+button:disabled{background:#b9b2a4;border-color:#b9b2a4;cursor:not-allowed}
+#sampleBtn{background:#fff;color:#7a3b12}
+#status{font-weight:700}
+#status.ok{color:#256b2e}
+#status.err{color:#a11f1f}
+#preview{padding:20px 0}
+.sheet-wrap{margin:0 0 26px}
+.sheet-caption{font-weight:700;color:#444;margin:0 0 8px}
+.sheet{display:grid;grid-template-columns:1fr 1fr;width:100%;aspect-ratio:11/8.5;border:1px solid #8a8378;background:var(--card-bg,#fff8ec);color:var(--card-ink,#26324d);box-shadow:0 4px 18px rgba(0,0,0,.10)}
+.sheet.paper-a4{aspect-ratio:297/210}
+.panel-card{position:relative;padding:7%;overflow:hidden;display:flex;flex-direction:column;word-wrap:break-word;overflow-wrap:anywhere}
+.panel-card[data-slot=back]{border-right:2px dashed rgba(0,0,0,.35)}
+.panel-card[data-slot=insideRight]{border-right:2px dashed rgba(0,0,0,.35)}
+.panel-kicker{font-family:system-ui,sans-serif;font-size:.68rem;font-weight:700;letter-spacing:.14em;color:var(--card-accent);margin-bottom:12px}
+.slot-front{align-items:center;justify-content:center;text-align:center}
+.slot-back{justify-content:flex-end}
+.slot-insideRight,.slot-insideLeft{justify-content:center}
+.front-heading{font-family:Georgia,'Times New Roman',serif;font-weight:700;color:var(--card-accent);line-height:1.15}
+.front-sub{font-family:Georgia,'Times New Roman',serif;margin-top:14px;line-height:1.35}
+.panel-body{font-family:Georgia,'Times New Roman',serif;white-space:pre-wrap;line-height:1.45}
+.back-signoff{font-family:Georgia,'Times New Roman',serif;font-style:italic;text-align:center}
+.back-note{font-family:system-ui,sans-serif;text-align:center;color:var(--card-accent);font-weight:700;margin-top:10px}
+.sheet[data-textsize=small] .front-heading{font-size:1.55rem}
+.sheet[data-textsize=small] .front-sub{font-size:.95rem}
+.sheet[data-textsize=small] .panel-body{font-size:.92rem}
+.sheet[data-textsize=small] .back-signoff{font-size:.82rem}
+.sheet[data-textsize=medium] .front-heading{font-size:2.05rem}
+.sheet[data-textsize=medium] .front-sub{font-size:1.12rem}
+.sheet[data-textsize=medium] .panel-body{font-size:1.05rem}
+.sheet[data-textsize=medium] .back-signoff{font-size:.95rem}
+.sheet[data-textsize=large] .front-heading{font-size:2.55rem}
+.sheet[data-textsize=large] .front-sub{font-size:1.3rem}
+.sheet[data-textsize=large] .panel-body{font-size:1.2rem}
+.sheet[data-textsize=large] .back-signoff{font-size:1.08rem}
+footer{color:#555;font-size:.92rem}
+@media print{
+  body{background:#fff}
+  header.top,.panel,footer,.sheet-caption,.panel-kicker{display:none!important}
+  main{max-width:none;padding:0}
+  #preview{padding:0}
+  .sheet-wrap{margin:0}
+  .sheet{box-shadow:none;border:none;width:100%;break-after:page;page-break-after:always}
+  .sheet-wrap:last-child .sheet{break-after:auto;page-break-after:auto}
+}
