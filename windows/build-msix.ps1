@@ -1,4 +1,4 @@
-# Build, pack and sign the Moza InvoiceSheet Store MSIX on a Windows machine.
+# Build, pack and sign the Moza FoldCard Store MSIX on a Windows machine.
 # Identity values come from AppxManifest.xml (Partner Center reservation).
 $ErrorActionPreference = "Stop"
 
